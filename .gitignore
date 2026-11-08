@@ -1,0 +1,79 @@
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+*.local
+
+# ==========================================
+# Go Binaries, Air & Test Artifacts
+# ==========================================
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.test
+*.bin
+vendor/
+tmp/
+build-errors.log
+coverage.*
+*.coverprofile
+profile.cov
+
+# ==========================================
+# Node.js, Frontend & Dependencies
+# ==========================================
+node_modules/
+.cache/
+.eslintcache
+*.tsbuildinfo
+.react-router/
+.nitro/
+.tanstack/
+.wrangler/
+.output/
+.vinxi/
+__unconfig*
+routeTree.gen.ts
+todos.json
+
+# ==========================================
+# Build Outputs & Bundles
+# ==========================================
+bin/
+dist/
+dist-ssr/
+out/
+*.tgz
+.task/
+build/linux/appimage/build/
+build/windows/nsis/MicrosoftEdgeWebview2Setup.exe
+
+# ==========================================
+# TLS Certificates & Keys
+# ==========================================
+*.crt
+*.key
+*.pem
+
+# ==========================================
+# SQLite Database Files & WAL Locks
+# ==========================================
+*.db
+*.sqlite3
+*.sqlite
+*-shm
+*-wal
+.docker/
+
+# ==========================================
+# Logs & IDE / OS Artifacts
+# ==========================================
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json

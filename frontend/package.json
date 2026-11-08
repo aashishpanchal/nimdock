@@ -1,0 +1,43 @@
+{
+	"name": "nimdock",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#/*": "./src/*",
+		"#bindings/*": "./bindings/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build --mode production",
+		"build:dev": "vite build --minify false --mode development",
+		"preview": "vite preview",
+		"format": "oxfmt .",
+		"lint": "oxlint --fix",
+		"check:oxc": "oxfmt --check && oxlint",
+		"check:tsc": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@tanstack/react-router": "latest",
+		"@wailsio/runtime": "3.1.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@rolldown/plugin-babel": "^0.3.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@tanstack/devtools-vite": "latest",
+		"@tanstack/router-plugin": "latest",
+		"@types/node": "^26.6.6",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.2.1",
+		"babel-plugin-react-compiler": "^1.0.0",
+		"oxfmt": "^0.77.0",
+		"oxlint": "^1.92.0",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.0.2",
+		"vite": "^8.3.6"
+	},
+	"packageManager": "bun@1.4.4"
+}
