@@ -14,10 +14,6 @@ declare module '@tanstack/react-router' {
 	}
 }
 
-// Restore saved theme before React renders
-const theme = localStorage.getItem('theme') ?? 'light';
-document.documentElement.classList.toggle('dark', theme === 'dark');
-
 const rootElement = document.getElementById('app')!;
 if (!rootElement.innerHTML) {
 	const root = ReactDOM.createRoot(rootElement);

@@ -1,13 +1,13 @@
 [Desktop Entry]
 Version=1.0
-Name=My Product
-Comment=A system application
+Name=Nimdock
+Comment=A lightweight Docker Desktop alternative
 # The Exec line includes %u to pass the URL to the application
-Exec=/usr/local/bin/system %u
+Exec=/usr/local/bin/nimdock %u
 Terminal=false
 Type=Application
-Icon=system
+Icon=nimdock
 Categories=Utility;
-StartupWMClass=system
+StartupWMClass=nimdock
 
  

@@ -25,8 +25,8 @@ dev_mode:
     dir:
       - .git
       - node_modules
-      - frontend
-      - bin
+      - view
+      - tmp
     file:
       - .DS_Store
       - .gitignore
@@ -35,7 +35,7 @@ dev_mode:
     watched_extension:
       - "*.go"
       - "*.js" # Watch for changes to JS/TS files included using the //wails:include directive.
-      - "*.ts" # The frontend directory will be excluded entirely by the setting above.
+      - "*.ts" # The view directory will be excluded entirely by the setting above.
     git_ignore: true
   executes:
     - cmd: just build-dev

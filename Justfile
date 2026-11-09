@@ -7,8 +7,8 @@
 set shell := ["bash", "-c"]
 set quiet
 
+BIN_DIR := "tmp"
 APP_NAME := "nimdock"
-BIN_DIR := "bin"
 VITE_PORT := "9245"
 MAIN_PATH := "./cmd"
 
@@ -44,7 +44,7 @@ export CGO_LDFLAGS := "-mmacosx-version-min=" + MACOS_VER
 
 # Build dev binary (used by wails dev mode)
 [group("General")]
-@build-dev: tidy bindings
+@build-dev: tidy bindings web-deps
     @printf "🔨 Building {{ APP_NAME }} (dev mode)...\n"
     @mkdir -p {{ BIN_DIR }}
     @wails3 tool prepare-macos-output \
@@ -118,8 +118,8 @@ export CGO_LDFLAGS := "-mmacosx-version-min=" + MACOS_VER
 [group("General")]
 @clean:
     @printf "🧹 Cleaning build artifacts...\n"
-    @rm -rf {{ BIN_DIR }}/*
-    @rm -rf frontend/dist
+    @rm -rf {{ BIN_DIR }}
+    @rm -rf view/dist
     @rm -rf .task
     @go clean -cache
     @printf "✨ Cleaned successfully!\n"
@@ -156,6 +156,7 @@ export CGO_LDFLAGS := "-mmacosx-version-min=" + MACOS_VER
     @printf "⚡ Generating frontend bindings...\n"
     @wails3 generate bindings \
         -clean=true \
+        -d view/bindings \
         -ts \
         -i \
         ./...
@@ -166,9 +167,7 @@ export CGO_LDFLAGS := "-mmacosx-version-min=" + MACOS_VER
     @cd build && wails3 generate icons \
         -input appicon.png \
         -macfilename darwin/icons.icns \
-        -windowsfilename windows/icon.ico \
-        -iconcomposerinput appicon.icon \
-        -macassetdir darwin
+        -windowsfilename windows/icon.ico
 
 # Update build assets
 [group("Wails")]
@@ -186,36 +185,36 @@ export CGO_LDFLAGS := "-mmacosx-version-min=" + MACOS_VER
 # Install frontend dependencies with Bun
 [group("Frontend")]
 @web-deps: _require-bun
-    @printf "📦 Installing frontend dependencies with Bun...\n"
-    @cd frontend && bun install
+    @printf "📦 Installing view dependencies with Bun...\n"
+    @cd view && bun install
 
 # Build frontend production bundle
 [group("Frontend")]
 @web-build: _require-bun
-    @printf "⚡ Building frontend with Bun...\n"
-    @cd frontend && bun run build
+    @printf "⚡ Building view with Bun...\n"
+    @cd view && bun run build
 
 # Start frontend dev server
 [group("Frontend")]
 @web-dev: _require-bun
-    @cd frontend && bun run dev \
+    @cd view && bun run dev \
         --port {{ VITE_PORT }} \
         --strictPort
 
 # Lint frontend code with oxlint
 [group("Frontend")]
 @web-lint: _require-bun
-    @cd frontend && bun run lint
+    @cd view && bun run lint
 
 # Format frontend code with oxfmt
 [group("Frontend")]
 @web-format: _require-bun
-    @cd frontend && bun run format
+    @cd view && bun run format
 
 # Run frontend lint and format checks
 [group("Frontend")]
 @web-check: _require-bun
-    @cd frontend && bun run check:oxc && bun run check:tsc
+    @cd view && bun run check:oxc && bun run check:tsc
 
 # ------------------
 # Cross-Platform Builds
